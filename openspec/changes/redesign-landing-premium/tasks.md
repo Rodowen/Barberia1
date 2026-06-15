@@ -30,24 +30,24 @@ Chain strategy: stacked-to-main
 
 ### Phase 1a: premium-typography
 
-- [ ] 1.1 Add `--color-bg-tertiary: #2A2520` to `@theme` block in `src/styles/global.css`
-- [ ] 1.2 Add fluid type scale to `@theme`: `--text-hero`, `--text-section`, `--text-card` using `clamp()`
-- [ ] 1.3 Add `@utility tracking-display { letter-spacing: -0.02em; }` and `tracking-section` to `global.css`
-- [ ] 1.4 Add Playfair Display italic weights 400,500 to Google Fonts `<link>` in `src/layouts/BaseLayout.astro`
-- [ ] 1.5 Apply `text-hero tracking-display font-display` to h1 in `src/pages/index.astro`
-- [ ] 1.6 Apply `text-section tracking-section font-display` to all h2 headings in `index.astro`
-- [ ] 1.7 Apply `text-card font-display` to all h3 headings (service cards) in `index.astro`
-- [ ] **Verify**: `npm run build` succeeds; h1 scales from 2.5rem→5.5rem at 320px/1440px
+- [x] 1.1 Add `--color-bg-tertiary: #2A2520` to `@theme` block in `src/styles/global.css`
+- [x] 1.2 Add fluid type scale to `@theme`: `--text-hero`, `--text-section`, `--text-card` using `clamp()`
+- [x] 1.3 Add `@utility tracking-display { letter-spacing: -0.02em; }` and `tracking-section` to `global.css`
+- [x] 1.4 Add Playfair Display italic weights 400,500 to Google Fonts `<link>` in `src/layouts/BaseLayout.astro`
+- [x] 1.5 Apply `text-hero tracking-display font-display` to h1 in `src/pages/index.astro`
+- [x] 1.6 Apply `text-section tracking-section font-display` to all h2 headings in `index.astro`
+- [x] 1.7 Apply `text-card font-display` to all h3 headings (service cards) in `index.astro`
+- [x] **Verify**: `npm run build` succeeds; h1 scales from 2.5rem→5.5rem at 320px/1440px
 
 ### Phase 1b: section-transitions (parallel with 1a)
 
-- [ ] 1.8 Add `@utility divider-diagonal` with clip-path polygon to `global.css`
-- [ ] 1.9 Add `@utility divider-wave` with SVG background path to `global.css`
-- [ ] 1.10 Add `@utility pattern-dots` with radial-gradient to `global.css`
-- [ ] 1.11 Add `@utility grain-overlay` with feTurbulence SVG to `global.css`
-- [ ] 1.12 Add 4 inline SVG dividers between hero→services, services→gallery, gallery→location, location→offers in `index.astro` with `aria-hidden="true"`
-- [ ] 1.13 Add responsive height scaling for dividers (30px mobile → 80px desktop) via Tailwind classes
-- [ ] **Verify**: Dividers render at all breakpoints; `aria-hidden` present; no layout shift
+- [x] 1.8 Add `@utility divider-diagonal` with clip-path polygon to `global.css`
+- [x] 1.9 Add `@utility divider-wave` with SVG background path to `global.css`
+- [x] 1.10 Add `@utility pattern-dots` with radial-gradient to `global.css`
+- [x] 1.11 Add `@utility grain-overlay` with feTurbulence SVG to `global.css`
+- [x] 1.12 Add 4 inline SVG dividers between hero→services, services→gallery, gallery→location, location→offers in `index.astro` with `aria-hidden="true"`
+- [x] 1.13 Add responsive height scaling for dividers (30px mobile → 80px desktop) via Tailwind classes
+- [x] **Verify**: Dividers render at all breakpoints; `aria-hidden` present; no layout shift
 
 ---
 
@@ -55,15 +55,15 @@ Chain strategy: stacked-to-main
 
 ### Phase 2: parallax-hero
 
-- [ ] 2.1 Wrap hero background `<div>` with `[data-hero-bg]` attribute in `index.astro`
-- [ ] 2.2 Add grain overlay div `<div class="grain-overlay absolute inset-0 z-[1]">` inside hero section in `index.astro`
-- [ ] 2.3 Add `@utility gallery-cinematic` with `::after` gradient overlay to `global.css` (prep for PR 3, needed here for completeness)
-- [ ] 2.4 Add `heroParallax()` function to `src/lib/animations.ts` — ScrollTrigger scrub on `[data-hero-bg]`, y 0→-150, guarded by `(min-width: 769px)`
-- [ ] 2.5 Add `heroTextReveal()` function to `animations.ts` — clip-path inset(0 100% 0 0)→inset(0 0% 0 0) on `[data-hero-animate]`, duration 1s, power3.out, stagger 0.2s
-- [ ] 2.6 Wrap parallax + clip-path in `mm.add("(min-width: 769px) and (prefers-reduced-motion: no-preference)")` guard
-- [ ] 2.7 Add reduced-motion fallback: set final clip-path and opacity via `mm.add("(prefers-reduced-motion: reduce)")`
-- [ ] 2.8 Remove old hero entrance animation (opacity/y fade) replaced by clip-path reveal
-- [ ] **Verify**: Desktop scroll shows parallax depth; mobile has no parallax; reduced motion shows instant content; `npm run build` passes
+- [x] 2.1 Wrap hero background `<div>` with `[data-hero-bg]` attribute in `index.astro`
+- [x] 2.2 Add grain overlay div `<div class="grain-overlay absolute inset-0 z-[1]">` inside hero section in `index.astro`
+- [x] 2.3 Add `@utility gallery-cinematic` with `::after` gradient overlay to `global.css` (prep for PR 3, needed here for completeness)
+- [x] 2.4 Add `heroParallax()` function to `src/lib/animations.ts` — ScrollTrigger scrub on `[data-hero-bg]`, y 0→-150, guarded by `(min-width: 769px)`
+- [x] 2.5 Add `heroTextReveal()` function to `animations.ts` — clip-path inset(0 100% 0 0)→inset(0 0% 0 0) on `[data-hero-animate]`, duration 1s, power3.out, stagger 0.2s
+- [x] 2.6 Wrap parallax + clip-path in `mm.add("(min-width: 769px) and (prefers-reduced-motion: no-preference)")` guard
+- [x] 2.7 Add reduced-motion fallback: set final clip-path and opacity via `mm.add("(prefers-reduced-motion: reduce)")`
+- [x] 2.8 Remove old hero entrance animation (opacity/y fade) replaced by clip-path reveal
+- [x] **Verify**: Desktop scroll shows parallax depth; mobile has no parallax; reduced motion shows instant content; `npm run build` passes
 
 ---
 
