@@ -114,7 +114,23 @@ body {
   pointer-events: none;
 }
 
-/* ── Gallery overlay (prep for PR 3) ──────────────────────────────────── */
+/* ── Gallery grid & overlays ────────────────────────────────────────────── */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid > * {
+    grid-column: 1 / -1;
+  }
+}
 
 .gallery-cinematic {
   position: relative;
@@ -125,12 +141,78 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 10, 10, 0.7) 0%, transparent 60%);
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 10, 0.7) 0%,
+    transparent 60%
+  );
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.3s ease;
 }
 
 .gallery-cinematic:hover::after {
+  opacity: 0.85;
+}
+
+.gallery-cinematic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(184, 150, 62, 0.1);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.gallery-cinematic:hover::before {
   opacity: 1;
+}
+
+.gallery-cinematic img {
+  will-change: transform;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-cinematic:hover img {
+  transform: scale(1.08);
+}
+
+/* ── Cursor glow effect (hero section) ─────────────────────────────────── */
+
+.cursor-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(184, 150, 62, 0.08) 0%,
+    rgba(184, 150, 62, 0.03) 35%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.cursor-glow.active {
+  opacity: 1;
+}
+
+/* ── Micro-interaction GPU hints ────────────────────────────────────────── */
+
+.magnetic-hover {
+  will-change: transform;
+}
+
+.tilt-card {
+  will-change: transform;
+  transform-style: preserve-3d;
+  perspective: 1000px;
 }
