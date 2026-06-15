@@ -35,6 +35,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
+  {/* Divider: Hero → Services */}
+  <div class="relative w-full h-[30px] sm:h-[50px] lg:h-[80px] -my-px" aria-hidden="true">
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#1A1816" fill-opacity="0.3" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" />
+    </svg>
+  </div>
+
   {/* Services Section — static fallback, replaced by client-side fetch if Worker is available */}
   <section id="services" class="section-padding bg-bg-secondary/30">
     <div class="container-width">
@@ -84,6 +91,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
+  {/* Divider: Services → Gallery */}
+  <div class="relative w-full h-[30px] sm:h-[50px] lg:h-[80px] -my-px" aria-hidden="true">
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#0A0A0A" d="M0,0 L0,40 C360,0 720,80 1080,40 C1260,20 1380,30 1440,40 L1440,0 Z" />
+    </svg>
+  </div>
+
   {/* Gallery Section */}
   <section id="gallery" class="section-padding">
     <div class="container-width">
@@ -117,6 +131,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
   </section>
+
+  {/* Divider: Gallery → Location */}
+  <div class="relative w-full h-[30px] sm:h-[50px] lg:h-[80px] -my-px" aria-hidden="true">
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#1A1816" fill-opacity="0.3" d="M0,40 C180,80 360,0 540,40 C720,80 900,0 1080,40 C1260,80 1380,20 1440,40 L1440,80 L0,80 Z" />
+    </svg>
+  </div>
 
   {/* Location Section */}
   <section id="location" class="section-padding bg-bg-secondary/30">
@@ -169,6 +190,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
   </section>
+
+  {/* Divider: Location → Offers */}
+  <div class="relative w-full h-[30px] sm:h-[50px] lg:h-[80px] -my-px" aria-hidden="true">
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#0A0A0A" d="M0,80 L0,40 C480,80 960,0 1440,40 L1440,80 Z" />
+    </svg>
+  </div>
 
   {/* Offers Section */}
   <section id="offers" class="section-padding">
