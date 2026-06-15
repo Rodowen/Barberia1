@@ -4,21 +4,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout title="Barber & Co — Tu estilo, nuestra pasión">
   {/* Hero Section */}
-  <section id="hero" class="relative min-h-[100dvh] flex items-center">
-    <div class="absolute inset-0 bg-gradient-to-br from-bg via-bg-secondary to-bg"></div>
+  <section id="hero" class="relative min-h-[100dvh] flex items-center overflow-hidden">
+    {/* Parallax background layer — [data-hero-bg] targeted by GSAP ScrollTrigger */}
+    <div data-hero-bg class="absolute inset-0 bg-gradient-to-br from-bg via-bg-secondary to-bg will-change-transform"></div>
+    {/* Grain texture overlay — tactile noise effect */}
+    <div class="grain-overlay absolute inset-0 z-[1] opacity-[0.04]"></div>
     <div class="container-width relative z-10 py-20">
       <div class="max-w-2xl">
-        <p class="text-gold font-medium tracking-widest uppercase text-sm mb-4 font-body">
+        <p data-hero-animate class="text-gold font-medium tracking-widest uppercase text-sm mb-4 font-body will-change-[clip-path,opacity]">
           Barbería Premium
         </p>
-        <h1 data-hero-animate class="text-hero tracking-display font-bold mb-6 font-display">
+        <h1 data-hero-animate class="text-hero tracking-display font-bold mb-6 font-display will-change-[clip-path,opacity]">
           Tu estilo, <span class="text-gold italic">nuestra pasión</span>
         </h1>
-        <p data-hero-animate class="text-lg text-text-secondary mb-8 max-w-lg font-body">
+        <p data-hero-animate class="text-lg text-text-secondary mb-8 max-w-lg font-body will-change-[clip-path,opacity]">
           Cortes modernos y clásicos ejecutados con precisión.
           Experiencia, estilo y atención al detalle.
         </p>
-        <div data-hero-animate class="flex flex-wrap gap-4">
+        <div data-hero-animate class="flex flex-wrap gap-4 will-change-[clip-path,opacity]">
           <a href="#services" class="inline-flex items-center justify-center px-6 py-3 bg-gold text-bg font-semibold rounded-full transition-all hover:scale-105">
             Ver Servicios
           </a>
