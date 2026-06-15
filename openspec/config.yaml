@@ -1,0 +1,56 @@
+schema: spec-driven
+
+context: |
+  Project: Barberia1 — Landing page for a barbershop
+  Stack: Astro 5 (static) + Tailwind CSS 4 (Vite plugin) + TypeScript 5 (strict) + GSAP
+  Architecture: Static SPA with Astro islands, admin panel at /admin
+  Deployment: Cloudflare Pages (static) + Cloudflare Worker (barberia-admin) in worker/
+  Visual: Editorial Luxury — Playfair Display (headings) + DM Sans (body)
+  Palette: #0A0A0A dark, #1A1816 secondary, #B8963E gold accent
+  Features v1: Landing, services/prices, gallery (stock), Google Maps, WhatsApp CTA, offers, hours, admin panel
+  Content: All placeholder/maqueta — stock photos from Unsplash/Pexels
+  Worker: CORS proxy + admin auth (password/token) + GitHub API content CRUD
+  Path aliases: @components/*, @layouts/*, @lib/*, @styles/*
+
+strict_tdd: false
+
+testing:
+  test_runner: none
+  test_command: ""
+  build_command: "npm run build"
+  coverage_threshold: 0
+  layers:
+    unit: false
+    integration: false
+    e2e: false
+  quality:
+    linter: false
+    type_checker: "tsc --noEmit (available via astro/tsconfigs/strict, not wired to scripts)"
+    formatter: false
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+    - Consider performance impact on static site (Core Web Vitals)
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Document GSAP animation decisions with reduced-motion fallbacks
+    - Include Astro island architecture rationale
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+    - Prioritize: structure → content → animations → admin
+  apply:
+    - Follow Astro component patterns
+    - Use Tailwind utility classes, avoid custom CSS when possible
+    - Respect reduced-motion preferences in all animations
+    - Use path aliases (@components/*, @lib/*, etc.)
+    - Worker code is plain JS (not TS), keep it that way unless migrating
+  verify:
+    test_command: ""
+    build_command: "npm run build"
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas

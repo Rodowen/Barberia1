@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.wrangler/
+.astro/
+.atl/
+*.log
+dev-error.txt
+dev-output.txt

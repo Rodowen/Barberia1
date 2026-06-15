@@ -1,0 +1,63 @@
+{
+  "services": [
+    {
+      "id": "corte-clasico",
+      "name": "Corte Clásico",
+      "description": "Corte tradicional con tijera y máquina. Incluye lavado.",
+      "price": 25,
+      "active": true
+    },
+    {
+      "id": "corte-degrade",
+      "name": "Corte Degradé",
+      "description": "Fade profesional con acabado perfecto. Incluye lavado.",
+      "price": 30,
+      "active": true
+    },
+    {
+      "id": "barba",
+      "name": "Arreglo de Barba",
+      "description": "Diseño, perfilado y acabado con navaja caliente.",
+      "price": 20,
+      "active": true
+    },
+    {
+      "id": "corte-barba",
+      "name": "Corte + Barba",
+      "description": "El paquete completo. Corte y barba con todo incluido.",
+      "price": 40,
+      "active": true
+    },
+    {
+      "id": "diseno",
+      "name": "Diseño / Artístico",
+      "description": "Diseños personalizados en el cabello. Tu estilo, tu arte.",
+      "price": 35,
+      "active": true
+    },
+    {
+      "id": "cejas",
+      "name": "Cejas",
+      "description": "Perfilado y arreglo de cejas con navaja.",
+      "price": 10,
+      "active": true
+    }
+  ],
+  "offers": [
+    {
+      "id": "promo-1",
+      "title": "Martes de Descuento",
+      "description": "20% en todos los cortes todos los martes",
+      "active": false
+    }
+  ],
+  "info": {
+    "name": "Barber & Co",
+    "address": "Av. Los Álamos 1234, San Martín de Porres, Lima",
+    "phone": "+51 999 888 777",
+    "hours": {
+      "weekdays": "9:00 AM - 8:00 PM",
+      "sunday": "10:00 AM - 6:00 PM"
+    }
+  }
+}
